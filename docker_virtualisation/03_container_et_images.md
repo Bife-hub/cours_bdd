@@ -114,14 +114,11 @@ exit
 Point clé : Comme nous avons utilisé docker exec, le fait de taper exit ferme seulement votre session terminale actuelle. Le conteneur principal, lui, continue de tourner en arrière-plan. Vous pouvez le vérifier en refaisant un docker ps.
 
 Résumé des commandes
-CommandeAction
-docker run -dt alpine
-Démarre Alpine en fond et le maintient actif.
-docker ps
-Liste les conteneurs actifs.
-docker exec -it <nom> sh
-Ouvre un shell interactif dans le conteneur.
-
+|Commande|Action|
+|--------|------|
+|`docker run -dt alpine`|Démarre Alpine en fond et le maintient actif.|
+|`docker ps` ou `docker container ls`|Liste les conteneurs actifs.|
+|`docker exec -it <nom> sh`|Ouvre un shell interactif dans le conteneur.|
 
 
 ### 3.6 Options utiles:  
