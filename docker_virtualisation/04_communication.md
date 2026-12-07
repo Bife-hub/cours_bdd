@@ -40,6 +40,21 @@ On peut alors interroger directement l’API :
 ```bash
 curl -X GET -i http://172.17.0.2:9200
 ```
+
+### Explications : Tester un service HTTP avec `curl`
+
+La commande ci-dessus permet d'envoyer une requête HTTP de type **GET** vers un service accessible à l'adresse `172.17.0.2` sur le port `9200` :
+
+```bash
+curl -X GET -i http://172.17.0.2:9200
+```
+ - `curl`(ClientURL) : outil en ligne de commande permettant d'interroger un serveur HTTP.  
+ - `-X GET` : précise que la requête utilise la méthode HTTP GET (lecture d'informations).  
+ - `-i` : affiche les en-têtes HTTP de la réponse ainsi que son contenu.  
+ - `172.17.0.2:9200` : adresse IP et port du service cible (souvent un conteneur Docker exécutant Elasticsearch).  
+
+Cette commande est couramment utilisée pour vérifier qu'un service est démarré, accessible sur le réseau et qu'il répond correctement aux requêtes HTTP.
+
 ## Conclusion
 Les containers sont reliés par défaut au réseau bridge, ce qui leur permet de communiquer entre eux via leur IP ou leur nom (préféré pour plus de lisibilité).  
 On peut créer des réseaux personnalisés pour isoler certains containers.  
