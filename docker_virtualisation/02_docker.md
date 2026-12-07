@@ -52,7 +52,7 @@ Forces de Docker
     - Édition entreprise (EE) : avec automatisation avancée et sécurité renforcée.
 
 ### 2.3 Fonctionnement de Docker
-<img src="image/linuxcontainers.png" alt="Dockercontainers" width="300" style="max-width:100%;height:auto;"> 
+<img src="image/linuxcontainers.png" alt="Dockercontainers" width="400" style="max-width:100%;height:auto;"> 
 
 Docker repose sur une architecture client-serveur :  
  - Client (docker-cli) : interface en ligne de commande.  
