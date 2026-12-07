@@ -71,6 +71,7 @@ CMD ["python3", "query.py"]
 ```bash
 docker image build . -t my_postgres_query:latest
 ```
+L'option `-t` signifie tag. Elle sert à donner un nom et éventuellement une version (tag) à l'image Docker créée lors du build.
 
 ### 5. Lancer le container
 Attention : le container doit pouvoir accéder à ta base PostgreSQL.
@@ -80,6 +81,12 @@ Si PostgreSQL tourne sur ta machine hôte, il faut utiliser l’option --network
 ```bash
 docker run --rm --network host my_postgres_query:latest
 ```
+|Élément|Signification|
+|-------|-------------|
+|`docker run`|Crée et démarre un conteneur à partir d'une image Docker.|
+|`--rm`|Supprime automatiquement le conteneur lorsqu'il s'arrête.|
+|`--network host`|Utilise directement le réseau de la machine hôte au lieu d'un réseau Docker isolé.|
+|`my_postgres_query:latest`|Nom et tag de l'image à exécuter.|
 
 ### 6. Résultat attendu
 Le container exécute query.py au démarrage et affiche toutes les lignes de la table clients.
