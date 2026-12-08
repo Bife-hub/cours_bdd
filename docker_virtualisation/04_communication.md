@@ -56,8 +56,9 @@ curl -X GET -i http://172.17.0.2:9200
 Cette commande est couramment utilisée pour vérifier qu'un service est démarré, accessible sur le réseau et qu'il répond correctement aux requêtes HTTP.
 
 ## Conclusion
-Les containers sont reliés par défaut au réseau bridge, ce qui leur permet de communiquer entre eux via leur IP ou leur nom (préféré pour plus de lisibilité).  
-On peut créer des réseaux personnalisés pour isoler certains containers.  
+Les containers sont reliés par défaut au réseau bridge, ce qui leur permet de communiquer entre eux via leur adresse IP.  
+Pour qu'ils puissent se joindre par leur nom (préférable : l'IP peut changer à chaque redémarrage), il faut les placer sur un réseau personnalisé, créé avec `docker network create mon_reseau` puis utilisé avec `--network mon_reseau`. Docker Compose crée automatiquement un tel réseau pour les services d'un même fichier.  
+Ces réseaux personnalisés permettent aussi d'isoler certains containers des autres.  
 Depuis la machine hôte, l’accès se fait via l’adresse IP attribuée par Docker.  
 Enfin, il est possible d’exposer directement les ports du container sur la machine grâce aux redirections (-p) ou en utilisant le réseau host, qui supprime l’isolation réseau.
 

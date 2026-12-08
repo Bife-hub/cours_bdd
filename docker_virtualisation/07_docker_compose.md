@@ -119,3 +119,8 @@ Personnalisation : Vous pouvez changer les ports exposés, les mots de passe, ou
 ## Conclusion
 Avec Docker Compose, on peut déployer rapidement un environnement complet : ici une base PostgreSQL et son interface graphique pgAdmin.  
 Les services partagent un réseau interne, peuvent être configurés via des variables d’environnement, et les données peuvent être persistées grâce aux volumes.
+
+---
+
+## Exercice
+Mettez en pratique les chapitres 4 à 7 : dockeriser une application complète (PostgreSQL + API FastAPI + frontend React) puis l'orchestrer avec Docker Compose → [exercice/README.md](exercice/README.md).
