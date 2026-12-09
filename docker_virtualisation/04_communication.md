@@ -24,11 +24,22 @@ docker container run -d --rm \
   --name my_es_container \
   elasticsearch:7.2.0
 ```
+
+### Ce que fait l'option `-p` (exposer un port)
+L'option `-p port_hôte:port_container` relie un port de la machine hôte à un port du container : tout ce qui arrive sur le port de l'hôte est transmis au container.
+
+<img src="image/exposition_port.svg" alt="Sans -p, le port 9200 de l'hôte est fermé et localhost:9200 est refusé ; avec -p 9200:9200, Docker redirige le port 9200 de l'hôte vers le port 9200 du container" width="800" style="max-width:100%;height:auto;">
+
 ElasticSearch expose une API sur le port 9200. 
-Une requête HTTP GET sur http://localhost:9200 peut échouer, car le container possède sa propre adresse IP distincte de celle de la machine hôte.
+Grâce à `-p 9200:9200`, on peut l'interroger depuis la machine hôte avec `localhost` :
+
+```bash
+curl -X GET -i http://localhost:9200
+```
+Sans l'option `-p`, cette requête échouerait : le container possède sa propre adresse IP, distincte de celle de la machine hôte, et aucun port de l'hôte ne lui serait relié.
 
 ### Identifier l’adresse IP
-Pour connaître l’IP attribuée au container :
+Autre possibilité, avec ou sans `-p` : joindre le container directement par son adresse IP. Pour connaître l’IP attribuée au container :
 
 ```bash
 docker container inspect my_es_container | grep IPAddress
@@ -40,6 +51,20 @@ On peut alors interroger directement l’API :
 ```bash
 curl -X GET -i http://172.17.0.2:9200
 ```
+
+Dans notre cas, le container a été lancé avec `-p 9200:9200` : on peut donc **aussi** l'interroger avec `localhost`, et les deux commandes renvoient la même réponse :
+
+```bash
+curl -X GET -i http://172.17.0.2:9200   # par l'IP du container
+curl -X GET -i http://localhost:9200    # par le port 9200 de l'hôte, redirigé vers le container
+```
+
+| Adresse | Fonctionne... | Pourquoi |
+|---|---|---|
+| `172.17.0.2:9200` | avec ou sans `-p`, depuis la machine hôte uniquement | on s'adresse directement au container, sur le réseau Docker |
+| `localhost:9200` | seulement avec `-p 9200:9200` | on s'adresse à la machine hôte, qui transmet au container grâce à la redirection de port |
+
+En pratique, on utilise surtout `localhost` et `-p` : l'IP du container peut changer à chaque redémarrage, alors que le port publié reste le même.
 
 ### Explications : Tester un service HTTP avec `curl`
 

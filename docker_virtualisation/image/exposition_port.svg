@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="fleche-rouge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+    <marker id="fleche-verte" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e8449"/>
+    </marker>
+  </defs>
+
+  <!-- Fond -->
+  <rect x="0" y="0" width="920" height="470" fill="#ffffff"/>
+  <line x1="460" y1="20" x2="460" y2="450" stroke="#d5dbe3" stroke-width="1.5"/>
+
+  <!-- ===================== PANNEAU 1 : SANS -p ===================== -->
+  <text x="230" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#1d2430">Sans <tspan font-family="Consolas, monospace">-p</tspan></text>
+
+  <!-- Client -->
+  <rect x="8" y="185" width="95" height="70" rx="8" fill="#eef1f5" stroke="#5b6b80" stroke-width="1.5"/>
+  <text x="55" y="211" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2430">Client</text>
+  <text x="55" y="229" text-anchor="middle" font-size="11" fill="#3d4a5c">navigateur ou</text>
+  <text x="55" y="244" text-anchor="middle" font-size="11" fill="#3d4a5c" font-family="Consolas, monospace">curl</text>
+
+  <!-- Machine hôte -->
+  <rect x="165" y="60" width="285" height="330" rx="12" fill="#f5f7fa" stroke="#5b6b80" stroke-width="2"/>
+  <text x="178" y="84" font-size="14" font-weight="bold" fill="#1d2430">Machine hôte (Codespace)</text>
+
+  <!-- Réseau Docker -->
+  <rect x="215" y="110" width="220" height="245" rx="10" fill="none" stroke="#7f8fa6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="325" y="131" text-anchor="middle" font-size="12" fill="#5b6b80">réseau Docker (bridge)</text>
+
+  <!-- Container -->
+  <rect x="255" y="165" width="165" height="110" rx="8" fill="#ffffff" stroke="#2c6fbb" stroke-width="2"/>
+  <text x="337" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2430" font-family="Consolas, monospace">my_es_container</text>
+  <text x="337" y="212" text-anchor="middle" font-size="12" fill="#3d4a5c">Elasticsearch</text>
+  <text x="337" y="232" text-anchor="middle" font-size="12" fill="#3d4a5c">IP : 172.17.0.2</text>
+  <!-- port du container -->
+  <rect x="241" y="205" width="30" height="30" rx="4" fill="#dbe8f7" stroke="#2c6fbb" stroke-width="1.5"/>
+  <text x="256" y="224" text-anchor="middle" font-size="10" font-weight="bold" fill="#2c6fbb">9200</text>
+
+  <!-- Port de l'hôte : fermé -->
+  <rect x="147" y="200" width="36" height="40" rx="5" fill="#fde2e2" stroke="#c0392b" stroke-width="2"/>
+  <text x="165" y="217" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">9200</text>
+  <text x="165" y="233" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">✕</text>
+
+  <!-- Flèche client -> port fermé -->
+  <line x1="103" y1="220" x2="144" y2="220" stroke="#c0392b" stroke-width="2.5" marker-end="url(#fleche-rouge)"/>
+  <text x="125" y="176" text-anchor="middle" font-size="11" fill="#c0392b" font-family="Consolas, monospace">localhost:9200</text>
+
+  <!-- Explication -->
+  <rect x="131" y="250" width="68" height="20" rx="4" fill="#ffffff" stroke="#c0392b" stroke-width="1"/>
+  <text x="165" y="264" text-anchor="middle" font-size="11" fill="#c0392b">port fermé</text>
+
+  <text x="230" y="418" text-anchor="middle" font-size="13" fill="#1d2430">Aucun port de l'hôte n'est relié au container :</text>
+  <text x="230" y="437" text-anchor="middle" font-size="13" fill="#1d2430"><tspan font-family="Consolas, monospace">localhost:9200</tspan> → connexion refusée.</text>
+  <text x="230" y="456" text-anchor="middle" font-size="12" fill="#5b6b80">(joignable seulement par son IP interne, depuis l'hôte)</text>
+
+  <!-- ===================== PANNEAU 2 : AVEC -p 9200:9200 ===================== -->
+  <text x="690" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#1d2430">Avec <tspan font-family="Consolas, monospace">-p 9200:9200</tspan></text>
+
+  <!-- Client -->
+  <rect x="468" y="185" width="95" height="70" rx="8" fill="#eef1f5" stroke="#5b6b80" stroke-width="1.5"/>
+  <text x="515" y="211" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2430">Client</text>
+  <text x="515" y="229" text-anchor="middle" font-size="11" fill="#3d4a5c">navigateur ou</text>
+  <text x="515" y="244" text-anchor="middle" font-size="11" fill="#3d4a5c" font-family="Consolas, monospace">curl</text>
+
+  <!-- Machine hôte -->
+  <rect x="625" y="60" width="285" height="330" rx="12" fill="#f5f7fa" stroke="#5b6b80" stroke-width="2"/>
+  <text x="638" y="84" font-size="14" font-weight="bold" fill="#1d2430">Machine hôte (Codespace)</text>
+
+  <!-- Réseau Docker -->
+  <rect x="675" y="110" width="220" height="245" rx="10" fill="none" stroke="#7f8fa6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="785" y="131" text-anchor="middle" font-size="12" fill="#5b6b80">réseau Docker (bridge)</text>
+
+  <!-- Container -->
+  <rect x="715" y="165" width="165" height="110" rx="8" fill="#ffffff" stroke="#2c6fbb" stroke-width="2"/>
+  <text x="797" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d2430" font-family="Consolas, monospace">my_es_container</text>
+  <text x="797" y="212" text-anchor="middle" font-size="12" fill="#3d4a5c">Elasticsearch</text>
+  <text x="797" y="232" text-anchor="middle" font-size="12" fill="#3d4a5c">IP : 172.17.0.2</text>
+  <!-- port du container -->
+  <rect x="701" y="205" width="30" height="30" rx="4" fill="#dbe8f7" stroke="#2c6fbb" stroke-width="1.5"/>
+  <text x="716" y="224" text-anchor="middle" font-size="10" font-weight="bold" fill="#2c6fbb">9200</text>
+
+  <!-- Port de l'hôte : ouvert -->
+  <rect x="607" y="200" width="36" height="40" rx="5" fill="#dff3e4" stroke="#1e8449" stroke-width="2"/>
+  <text x="625" y="217" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e8449">9200</text>
+  <text x="625" y="233" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e8449">✓</text>
+
+  <!-- Flèche client -> port hôte -->
+  <line x1="563" y1="220" x2="604" y2="220" stroke="#1e8449" stroke-width="2.5" marker-end="url(#fleche-verte)"/>
+  <text x="585" y="176" text-anchor="middle" font-size="11" fill="#1e8449" font-family="Consolas, monospace">localhost:9200</text>
+
+  <!-- Flèche port hôte -> port container (redirection) -->
+  <line x1="643" y1="220" x2="698" y2="220" stroke="#1e8449" stroke-width="2.5" stroke-dasharray="7 4" marker-end="url(#fleche-verte)"/>
+  <line x1="670" y1="296" x2="670" y2="226" stroke="#1e8449" stroke-width="1" stroke-dasharray="2 3"/>
+  <rect x="618" y="296" width="104" height="36" rx="4" fill="#ffffff" stroke="#1e8449" stroke-width="1"/>
+  <text x="670" y="311" text-anchor="middle" font-size="11" fill="#1e8449">redirection</text>
+  <text x="670" y="325" text-anchor="middle" font-size="11" fill="#1e8449">faite par Docker</text>
+
+  <!-- Légende du -p -->
+  <rect x="606" y="250" width="38" height="20" rx="4" fill="#ffffff" stroke="#1e8449" stroke-width="1"/>
+  <text x="625" y="264" text-anchor="middle" font-size="11" fill="#1e8449">hôte</text>
+  <text x="716" y="252" text-anchor="middle" font-size="11" fill="#2c6fbb">container</text>
+
+  <text x="690" y="418" text-anchor="middle" font-size="13" fill="#1d2430"><tspan font-family="Consolas, monospace" font-weight="bold">-p 9200:9200</tspan> = port <tspan font-weight="bold">hôte</tspan> : port <tspan font-weight="bold">container</tspan></text>
+  <text x="690" y="437" text-anchor="middle" font-size="13" fill="#1d2430">Tout ce qui arrive sur le port 9200 de l'hôte</text>
+  <text x="690" y="456" text-anchor="middle" font-size="13" fill="#1d2430">est transmis au port 9200 du container.</text>
+</svg>

@@ -1,0 +1,23 @@
+# Exercice 2 : orchestrer les trois services avec Docker Compose
+# Complétez chaque TODO (voir README.md de l'exercice pour les consignes détaillées).
+
+services:
+
+  db:
+    # TODO : construire l'image à partir du dossier ./db
+    # TODO : variables d'environnement POSTGRES_USER et POSTGRES_PASSWORD (postgres / postgres)
+    # TODO : monter un volume nommé "pg_data" sur /var/lib/postgresql/data
+    # (pas de "ports" : seul le backend doit pouvoir joindre la base)
+
+  backend:
+    # TODO : construire l'image à partir du dossier ./backend
+    # TODO : variables d'environnement DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
+    # TODO : publier le port 8000 du container sur le port 8000 de la machine
+    # TODO : démarrer après le service db
+
+  frontend:
+    # TODO : construire l'image à partir du dossier ./frontend
+    # TODO : publier le port 80 du container sur le port 8080 de la machine
+    # TODO : démarrer après le service backend
+
+# TODO : déclarer le volume nommé pg_data
